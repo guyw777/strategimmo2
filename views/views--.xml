@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+  <data>
+    <record id="crm_lead_view_form2" model="ir.ui.view">
+      <field name="inherit_id" ref="crm.crm_lead_view_form" />
+
+      <field name="model">crm.lead</field>
+
+      <field name="arch" type="xml">
+
+
+          <xpath expr="/form/sheet/group/group[@name='lead_info']" position="before">
+              <group name="opportunity_partner2" attrs="{'invisible': [('type', '=', 'opportunity')]}">
+                  <field name="type_prospect"/>
+                  <field name="proprio"/>
+                  <field name="proprio_actif"/>
+                  <field name="demandeur"/>
+                  <field name="demandeur_actif"/>
+                  <field name="fournisseur"/>
+                  <field name="activite_pro"/>
+                  <field name="mailing"/>
+                  <field name="e_mailing"/>
+                  <field name="magazine"/>
+                  <field name="langue1"/>
+                  <field name="langue2"/>
+                  <field name="extranet"/>
+                  <field name="date_cree"/>
+                  <field name="date_maj"/>
+              </group>
+          </xpath>
+          <xpath expr="/form/sheet/group/group[@name='lead_info']" position="after">
+              <group name="opportunity_partner2" attrs="{'invisible': [('type', '=', 'opportunity')]}">
+			    <field name="telecopie"/>
+			    <field name="naissance1"/>
+			    <field name="lieu1"/>
+			    <field name="nationalite1"/>
+              </group>
+              <group name="contact2" string="Contact 2" attrs="{'invisible': [('type', '=', 'opportunity')]}">
+                  <field name="title2"/>
+                  <field name="contact_name2"/>
+                  <field name="contact_lastname2"/>
+                  <field name="profession2"/>
+                  <field name="email2"/>
+                  <field name="mobile2"/>
+                  <field name="naissance2"/>
+                  <field name="lieu2"/>
+                  <field name="nationalite2"/>
+              </group>
+          </xpath>
+
+          <xpath expr="/form/sheet/notebook/page[3]/group/group[2]" position="after">
+              <group name="opportunity_partner2" attrs="{'invisible': [('type', '=', 'lead')]}">
+                  <field name="telecopie"/>
+                  <field name="naissance1"/>
+                  <field name="lieu1"/>
+                  <field name="nationalite1"/>
+                  <field name="type_prospect"/>
+                  <field name="proprio"/>
+                  <field name="proprio_actif"/>
+                  <field name="demandeur"/>
+                  <field name="demandeur_actif"/>
+                  <field name="fournisseur"/>
+                  <field name="activite_pro"/>
+                  <field name="mailing"/>
+                  <field name="e_mailing"/>
+                  <field name="magazine"/>
+                  <!-- <field name="langue2"/> -->
+                  <field name="extranet"/>
+              </group>
+              <group name="contact2" string="Contact 2" attrs="{'invisible': [('type', '=', 'lead')]}">
+                  <field name="title2"/>
+                  <field name="contact_name2"/>
+                  <field name="contact_lastname2"/>
+                  <field name="profession2"/>
+                  <field name="email2"/>
+                  <field name="mobile2"/>
+                  <field name="naissance2"/>
+                  <field name="lieu2"/>
+                  <field name="nationalite2"/>
+              </group>
+          </xpath>
+
+
+
+      </field>
+    </record>
+  </data>
+</flectra>

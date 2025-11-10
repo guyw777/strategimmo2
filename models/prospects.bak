@@ -1,0 +1,278 @@
+from flectra import models, fields, api, _
+from flectra.exceptions import UserError
+from flectra.addons.mail.models.mail_mail import MailMail
+from flectra.addons.mail.models.mail_message import Message
+import re
+import unicodedata
+import secrets
+import logging
+_logger = logging.getLogger(__name__)
+
+from bs4 import BeautifulSoup
+
+from flectra.http import request
+
+
+class MailThread(models.AbstractModel):
+    _inherit = 'mail.thread'
+
+
+class MailMessage(models.Model):
+    _inherit = 'mail.message'
+
+    def set_user_from_reference(self):
+        self.ensure_one()
+        if self.reference_leboncoin:
+            # Extraire les lettres du début jusqu'au premier chiffre
+            match = re.match(r'^[A-Za-z]+', self.reference_leboncoin)
+            if match:
+                prefix = match.group(0)
+
+                # Rechercher le partner avec cette abréviation
+                partner = self.env['res.partner'].search([
+                    ('abrev_apimo', '=', prefix)
+                ], limit=1)
+
+                if partner and partner.user_id:
+                    return partner.user_id.id
+        return False
+
+
+    def leboncoin(self, records):
+        for record in records.filtered(lambda m: " sur leboncoin" in m.subject):  # Use filtered() for efficiency
+            print('message intercepted')
+            lead = self.env['crm.lead'].search([('id', '=', record.res_id)], limit=1)
+            if lead:
+                parsed_info = self.email_parser(record.body, record.subject)  # Pass message.body
+                #print('Message body:')
+                #print(record.body)
+
+                if parsed_info:
+                    # D'abord obtenir le user_id à partir de la référence du message
+                    reference = parsed_info.get('Référence')
+                    user_id = self.set_user_from_reference() if reference else False
+
+                    # Map parsed info to lead fields.  Adapt these mappings as needed based on your lead fields.
+
+                    lead.write({
+                        'contact_name': parsed_info.get('Nom'),
+                        'immo_data_firstname': parsed_info.get('Prénom'),
+                        'email_from': parsed_info.get('E-mail'),  # Or 'email_work' or other appropriate field
+                        'mobile': parsed_info.get('Téléphone'),
+                        'ville_leboncoin': parsed_info.get('Ville'),
+                        'description_leboncoin': parsed_info.get('Détails'),
+                        'price_leboncoin': parsed_info.get('Prix'),
+                        'url_leboncoin': parsed_info.get('Lien'),
+                        'reference_leboncoin': parsed_info.get('Référence'),
+                        'img_leboncoin': parsed_info.get('Image'),
+                        'type' : "opportunity",
+                        'test_leboncoin': record.body,
+                        'user_id': user_id,
+                        # ... Add other mappings for Prix, Reference, Lien, etc. ...
+                    })
+
+                    #self.env['crm.lead'].browse(lead.id).send_update_information_email()
+                    lead.with_context(mail_notrack=True).send_update_information_email()
+
+    def email_parser(self, email_html, subject):
+        """
+        Parses the email content and extracts structured information.
+        Returns a dictionary containing parsed email data including price and details.
+        """
+        try:
+            parsed_data = {}
+
+            # Regular expressions for existing fields
+            patterns = {
+                "Prénom": r"<span style=\"color:#8191a0\">Prénom : </span><strong>(.*?)</strong>",
+                "Nom": r"<span style=\"color:#8191a0\">Nom : </span><strong>(.*?)</strong>",
+                "E-mail": r"<span style=\"color:#8191a0\">E-mail : </span><strong>(.*?)</strong>",
+                "Téléphone": r"<span style=\"color:#8191a0\">Téléphone : </span><strong>(.*?)</strong>",
+                "Ville": r"<span style=\"color:#8191a0\">Ville : </span><strong>(.*?)</strong>",
+                "Référence": r"Référence : </span>(.*?)</p>",
+                "Lien": r"<span style=\"color:#8191a0\">Lien : </span><a href=\"(.*?)\">",
+                "Message": r"<strong>\« (.*?) \»</strong>",
+                "Image": r"src=\"(.*?)\" alt=\"image de l",
+            }
+
+            # Improved patterns for Prix and Détails
+            # Match apartment details in the format "Appartement 3 pièces 68 m²"
+            details_pattern = r"<td style=\"padding-left:24px\">\s*<b>(.*?)</b><br>"
+
+            # Match price in the format "920 €"
+            prix_pattern = r"<span style=\"color:#1a1a1a\">([\d\s]+€)</span>"
+
+            # Extract basic fields
+            for key, pattern in patterns.items():
+                match = re.search(pattern, email_html)
+                parsed_data[key] = match.group(1).strip() if match else None
+
+            # Extract Details
+            #details_match = re.search(details_pattern, email_html)
+            details_match = re.search(r'"([^"]*)"', subject)
+            parsed_data["Détails"] = details_match.group(1).strip() if details_match else None
+
+            # Extract Prix
+            prix_match = re.search(prix_pattern, email_html)
+            if prix_match:
+                prix = prix_match.group(1)
+                parsed_data["Prix"] = prix.replace("\xa0", " ").strip()
+            else:
+                parsed_data["Prix"] = None
+
+            print('parsed_data:')
+            print(parsed_data)
+            return parsed_data
+
+        except Exception as e:
+            print(f"Error parsing email: {str(e)}")
+            return None
+
+    def email_parser_new(self, email_html, subject):
+        """
+        Parses the email content and extracts structured information.
+        Returns a dictionary containing parsed email data including price and details.
+        """
+        try:
+            parsed_data = {}
+            # Regular expressions for existing fields
+            patterns = {
+                "Prénom": r"<span style=\"color:#8191a0\">Prénom : </span><strong>(.*?)</strong>",
+                "Nom": r"<span style=\"color:#8191a0\">Nom : </span><strong>(.*?)</strong>",
+                "E-mail": r"<span style=\"color:#8191a0\">E-mail : </span><strong>(.*?)</strong>",
+                "Téléphone": r"<span style=\"color:#8191a0\">Téléphone : </span><strong>(.*?)</strong>",
+                "Ville": r"<span style=\"color:#8191a0\">Ville : </span><strong>(.*?)</strong>",
+                "Référence": r"<span style=\"color:#8191a0\">Référence : </span>(.*?)</p>",
+                "Lien": r"<span style=\"color:#8191a0\">Lien : </span><a href=\"(.*?)\">",
+                "Message": r"<strong>\« (.*?) \»</strong>",
+            }
+
+            # More robust image pattern matching
+            image_patterns = [
+                r"<img\s+src=\"([^\"]+)\"\s+alt=\"image de l'annonce\"\s+style=\"[^\"]*\"",  # Original pattern
+                r"<img\s+src=\"([^\"]+)\"\s+alt=\"image de l'annonce\"",  # Without style
+                r"<img\s+src=\"([^\"]+)\"[^>]*alt=\"image de l'annonce\"[^>]*>",  # Most flexible
+            ]
+
+            # Try each image pattern until we find a match
+            parsed_data["Image"] = None
+            for pattern in image_patterns:
+                match = re.search(pattern, email_html, re.IGNORECASE | re.DOTALL)
+                if match:
+                    parsed_data["Image"] = match.group(1).strip()
+                    break
+
+            # Extract basic fields
+            for key, pattern in patterns.items():
+                match = re.search(pattern, email_html, re.IGNORECASE | re.DOTALL)
+                parsed_data[key] = match.group(1).strip() if match else None
+
+            # Extract Details from subject
+            details_match = re.search(r'"([^"]*)"', subject)
+            parsed_data["Détails"] = details_match.group(1).strip() if details_match else None
+
+            # Extract Prix with more flexible pattern
+            prix_pattern = r"<span style=\"color:#1a1a1a\">([\d\s]+€)</span>"
+            prix_match = re.search(prix_pattern, email_html)
+            if prix_match:
+                prix = prix_match.group(1)
+                parsed_data["Prix"] = prix.replace("\xa0", " ").strip()
+            else:
+                parsed_data["Prix"] = None
+
+            # Debug output
+            print('Parsed HTML length:', len(email_html))
+            print('Image URL:', parsed_data["Image"])
+            print('Complete parsed data:', parsed_data)
+
+            return parsed_data
+        except Exception as e:
+            print(f"Error parsing email: {str(e)}")
+            print(f"Error type: {type(e)}")
+            print(f"Error location: {e.__traceback__.tb_lineno}")
+            return None
+
+class CrmLead(models.Model):
+    _inherit = 'crm.lead'
+    reference_leboncoin = fields.Char("Référence")
+    url_leboncoin = fields.Char("Url")
+    ville_leboncoin = fields.Char("Ville")
+    description_leboncoin = fields.Char("Description")
+    price_leboncoin = fields.Char("Price")
+    test_leboncoin = fields.Char("test")
+    dispo_leboncoin = fields.Char(string= "Vos disponibilités")
+    img_leboncoin = fields.Char("Image")
+    maj_leboncoin = fields.Boolean("Maj")
+    motif_achat = fields.Selection([
+        ('se_loger', 'Se loger'),
+        ('investir', 'Investissement Locatif')
+    ], string="Vous souhaitez acheter pour ?", default='se_loger')
+    est_vendeur = fields.Boolean("Est vendeur")
+    zip_vente = fields.Char("Code postal de vente")
+
+    def _default_access_token(self):
+        return secrets.token_urlsafe(32)
+    # Champ pour stocker le token unique pour le formulaire
+    access_token = fields.Char(
+        string="Token pour accès",
+        default=_default_access_token,
+        readonly=True,
+        store=True,  # Important : stocke le champ dans la base de données
+        copy=False  # Ne pas copier lors de la duplication d'un lead
+    )
+
+
+
+
+    def send_update_information_email(self):
+        self.ensure_one()
+
+        # Get base_url safely without relying on request object
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        #base_url = request.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        update_url = f"{base_url}/strategimmo2/update_lead/{self.access_token}"
+
+        img_leboncoin = self.img_leboncoin
+
+        #template = self.env['mail.template'].search(
+        template = self.env['mail.template'].sudo().search(
+            [('name', '=', 'Confirmation fiche leboncoin')],
+            limit=1
+        )
+
+        if not template:
+            _logger.error("Email template 'Confirmation fiche leboncoin' not found")
+            return False
+
+        try:
+            # Préparez le contexte pour le rendu du template
+            ctx = {
+                'update_url': update_url,
+                'img_leboncoin': img_leboncoin,
+                'default_model': 'crm.lead',
+                'default_res_id': self.id,
+                'default_use_template': True,
+                'force_send':True,
+                'mail_notify_author': True, # Add this to avoid potential permission issues
+            }
+            # Utilisez with_context pour passer les variables au template
+            email_values = {
+                'email_from': template.email_from,
+                'subject': template.subject,
+                'email_to': self.email_from,  # ou lead.email_from
+                'model': 'crm.lead',
+                'res_id': self.id,
+            }
+
+            # Envoyez l'email avec le contexte with proper error handling
+            template.with_context(**ctx).send_mail(
+                self.id,
+                force_send=True,
+                raise_exception=False,  # Change to False to avoid crashing the whole process
+                email_values=email_values
+            )
+            return True
+
+        except Exception as e:
+            _logger.error("Erreur lors de l'envoi de l'email: %s", str(e))
+            return False

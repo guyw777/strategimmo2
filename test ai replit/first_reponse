@@ -1,0 +1,23 @@
+you have to modify this code, because:
+
+I need that the code EmailParser run contextualy when a new lead is created if the name of the lead contains a specific string and parse the email attached to that new lead.
+Then, the data parsed will be add to the current lead (update, not create a new lead) because we get in the email some data that are missing in the created lead: Phone, Name, City.
+Then the system will send a mail with the data of the current lead to the email of the current lead to ask confirmation and / or complete the data
+
+AI
+AI
+just now
+OK. Here's a breakdown of how to modify the code to achieve this:
+
+1. Trigger Email Parsing on Lead Creation:
+
+Add a new function to EmailParser: This function will be called whenever a new lead is created. It will check if the lead's name contains a specific string, and if so, it will parse the email attached to the lead.
+Modify the create method of crm.lead: This method will call our new function after the lead is created.
+2. Update Existing Lead with Parsed Data:
+
+Update parse_email: Modify the parse_email function to handle the specific data you need (Phone, Name, City).
+Update the lead: After parsing the email, use opportunity.write() to update the lead with the parsed data.
+3. Send Confirmation Email:
+
+Modify send_confirmation_email: This function should be called after updating the lead. Send the confirmation email with the updated data to the lead's email address.
+Here's the modified code:

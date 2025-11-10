@@ -1,0 +1,50 @@
+    def email_parser(self, email_html):
+        """
+        Parses the email content and extracts structured information.
+        Returns a dictionary containing parsed email data including price and details.
+        """
+        try:
+            parsed_data = {}
+
+            # Regular expressions for existing fields
+            patterns = {
+                "Prénom": r"<span style=\"color:#8191a0\">Prénom : </span><strong>(.*?)</strong>",
+                "Nom": r"<span style=\"color:#8191a0\">Nom : </span><strong>(.*?)</strong>",
+                "E-mail": r"<span style=\"color:#8191a0\">E-mail : </span><strong>(.*?)</strong>",
+                "Téléphone": r"<span style=\"color:#8191a0\">Téléphone : </span><strong>(.*?)</strong>",
+                "Ville": r"<span style=\"color:#8191a0\">Ville : </span><strong>(.*?)</strong>",
+                "Référence": r"<span style=\"color:#8191a0\">Référence : </span>(.*?)</p>",
+                "Lien": r"<span style=\"color:#8191a0\">Lien : </span><a href=\"(.*?)\">"
+            }
+
+            # Improved patterns for Prix and Détails
+            # Match apartment details in the format "Appartement 3 pièces 68 m²"
+            details_pattern = r"<td style=\"padding-left:24px\">\s*<b>(.*?)</b><br>"
+
+            # Match price in the format "920 €"
+            prix_pattern = r"<span style=\"color:#1a1a1a\">([\d\s]+€)</span>"
+
+            # Extract basic fields
+            for key, pattern in patterns.items():
+                match = re.search(pattern, email_html)
+                parsed_data[key] = match.group(1).strip() if match else None
+
+            # Extract Details
+            details_match = re.search(details_pattern, email_html)
+            parsed_data["Détails"] = details_match.group(1).strip() if details_match else None
+
+            # Extract Prix
+            prix_match = re.search(prix_pattern, email_html)
+            if prix_match:
+                prix = prix_match.group(1)
+                parsed_data["Prix"] = prix.replace("\xa0", " ").strip()
+            else:
+                parsed_data["Prix"] = None
+
+            print('parsed_data:')
+            print(parsed_data)
+            return parsed_data
+
+        except Exception as e:
+            print(f"Error parsing email: {str(e)}")
+            return None

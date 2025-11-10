@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+from flectra import api, fields, models, tools
+
+class LeadSourceAnalysis(models.Model):
+    _name = 'crm.lead.source.analysis'
+    _description = 'Analyse des leads par source'
+    _auto = False
+    _rec_name = 'source'
+    
+    source = fields.Char('Source', readonly=True)
+    total_leads = fields.Integer('Nombre total de leads', readonly=True)
+    updated_leads = fields.Integer('Leads mis à jour', readonly=True)
+    seller_leads = fields.Integer('Vendeurs', readonly=True)
+    
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute("""
+            CREATE OR REPLACE VIEW %s AS (
+                SELECT 
+                    ROW_NUMBER() OVER (ORDER BY source) as id,
+                    source,
+                    COUNT(DISTINCT id) as total_leads,
+                    COUNT(DISTINCT CASE WHEN maj_lead THEN id END) as updated_leads,
+                    COUNT(DISTINCT CASE WHEN sector_id IS NOT NULL THEN id END) as seller_leads
+                FROM crm_lead
+                WHERE annonce = true
+                  AND source IN ('LeBonCoin', 'SeLoger', 'Figaro Immobilier')
+                GROUP BY source
+            )
+        """ % self._table)
+
+class LeadSourceSectorAnalysis(models.Model):
+    _name = 'crm.lead.sector.analysis'
+    _description = 'Analyse des leads par secteur'
+    _auto = False
+    
+    source = fields.Char('Source', readonly=True)
+    sector_id = fields.Many2one('crm.sector', 'Secteur', readonly=True)
+    seller_count = fields.Integer('Nombre de vendeurs', readonly=True)
+    
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute("""
+            CREATE OR REPLACE VIEW %s AS (
+                SELECT
+                    ROW_NUMBER() OVER () as id,
+                    source,
+                    sector_id,
+                    COUNT(DISTINCT id) as seller_count
+                FROM crm_lead
+                WHERE annonce = true
+                  AND sector_id IS NOT NULL
+                  AND source IN ('LeBonCoin', 'SeLoger', 'Figaro Immobilier')
+                GROUP BY source, sector_id
+            )
+        """ % self._table)

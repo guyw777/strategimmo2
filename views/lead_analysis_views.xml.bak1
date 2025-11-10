@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+    <data>
+        <!-- Action pour le menu -->
+        <record id="action_lead_source_analysis" model="ir.actions.act_window">
+            <field name="name">Analyse des Leads par Source</field>
+            <field name="res_model">crm.lead.source.analysis</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Menu item -->
+        <menuitem
+            id="menu_lead_source_analysis"
+            name="Analyse des Sources"
+            parent="crm.crm_menu_report"
+            action="action_lead_source_analysis"
+            sequence="20"/>
+
+        <!-- Vue Pivot -->
+        <record id="view_lead_source_analysis_pivot" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.pivot</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Sources">
+                    <field name="source" type="row"/>
+                    <field name="total_leads" type="measure"/>
+                    <field name="updated_leads" type="measure"/>
+                    <field name="seller_leads" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Graph -->
+        <record id="view_lead_source_analysis_graph" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.graph</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Analyse des Sources" type="bar">
+                    <field name="source"/>
+                    <field name="total_leads"/>
+                    <field name="updated_leads"/>
+                    <field name="seller_leads"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</flectra>

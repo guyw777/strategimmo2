@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+    <data>
+        <!-- Vue Source Analysis -->
+        <record id="action_lead_source_analysis" model="ir.actions.act_window">
+            <field name="name">Analyse des Leads par Source</field>
+            <field name="res_model">crm.lead.source.analysis</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Vue Sector Analysis -->
+        <record id="action_lead_sector_analysis" model="ir.actions.act_window">
+            <field name="name">Analyse par Secteur</field>
+            <field name="res_model">crm.lead.sector.analysis</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="target">current</field>
+        </record>
+
+
+        <!-- Menus -->
+        <menuitem
+            id="menu_lead_source_analysis"
+            name="Analyse des Sources"
+            parent="crm.crm_menu_report"
+            action="action_lead_source_analysis"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_lead_sector_analysis"
+            name="Analyse par Secteur"
+            parent="crm.crm_menu_report"
+            action="action_lead_sector_analysis"
+            sequence="21"/>
+
+
+        <!-- Vue Pivot Source -->
+        <record id="view_lead_source_analysis_pivot" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.pivot</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Sources">
+                    <field name="source" type="row"/>
+                    <field name="total_leads" type="measure"/>
+                    <field name="updated_leads" type="measure"/>
+                    <field name="seller_leads" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Graph Source -->
+        <record id="view_lead_source_analysis_graph" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.graph</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Analyse des Sources" type="bar">
+                    <field name="source"/>
+                    <field name="total_leads"/>
+                    <field name="updated_leads"/>
+                    <field name="seller_leads"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Vue Pivot Secteur -->
+        <record id="view_lead_sector_analysis_pivot" model="ir.ui.view">
+            <field name="name">crm.lead.sector.analysis.pivot</field>
+            <field name="model">crm.lead.sector.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse par Secteur">
+                    <field name="sector_id" type="row"/>
+                    <field name="source" type="col"/>
+                    <field name="vendeur_count" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Graph Secteur -->
+        <record id="view_lead_sector_analysis_graph" model="ir.ui.view">
+            <field name="name">crm.lead.sector.analysis.graph</field>
+            <field name="model">crm.lead.sector.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Analyse par Secteur" type="bar">
+                    <field name="sector_id"/>
+                    <field name="source"/>
+                    <field name="vendeur_count"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</flectra>

@@ -1,0 +1,204 @@
+
+    <table summary="" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+        <tbody>
+            <tr>
+                <td width="30"> </td>
+                <td style="margin:0; padding:0" align="center">
+                    <table style="border-spacing:0">
+                        <tbody>
+                            <tr style="background-color:#ffffff">
+                                <td style="margin:0; padding:0" align="center">
+                                    
+                                    <table style="table-layout:fixed; font-family:arial; margin:0" cellspacing="0" width="700" cellpadding="0" border="0" align="center">
+                                        
+                                            <tr>
+                                                <td style="padding-left:55px; padding-top:3.125rem">
+                                                    <img src="https://img8.leboncoin.fr/Emails_contact/logo-lbc.png" width="164" height="30">
+                                                </td>
+
+                                                <td align="right">
+                                                    <div style="height:90px; width:90px">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        
+                                    </table>
+                                    
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="margin:0; padding:0" align="center">
+                                    
+                                    <table summary="" style="margin:0; padding:0; background-color:#ffffff !important" width="700" cellspacing="0" cellpadding="0" border="0" align="center">
+                                        <tbody>
+                                        <tr>
+                                            <td>
+                                                <table summary="" style="margin:0 auto; background-color:#ffffff !important" width="590" cellspacing="0" cellpadding="0" border="0" align="center">
+                                                    <tbody>
+
+<tr>
+  <td style="font-family:arial; font-size:14px; color:#1a1a1a; line-height:25px; padding-top:60px">
+    <div style="margin-bottom:30px">
+      <p style="margin:8px 0">Bonjour,</p>
+      <p style="margin:8px 0 22px 0">Guyw vous a contacté sur leboncoin.</p><p style="margin:8px 0">
+          <span style="color:#8191a0">Prénom : </span><strong>Guy</strong>
+        </p>
+        <p style="margin:8px 0">
+          <span style="color:#8191a0">Nom : </span><strong>Wart</strong>
+        </p><p style="margin:8px 0">
+        <span style="color:#8191a0">E-mail : </span><strong>guyw777@gmail.com</strong>
+      </p><p style="margin:8px 0">
+        <span style="color:#8191a0">Téléphone : </span><strong>+590690970016</strong>
+      </p><p style="margin:8px 0">
+        <span style="color:#8191a0">Ville : </span><strong>Le Petit-Quevilly</strong>
+      </p><p style="border:solid 1px #cad1d9; margin:24px 0 0 0; padding:30px 22px">
+         <strong>« Bonjour, votre bien m'intéresse, est-il toujours disponible ? test crm guy Wart »</strong>
+        </p>
+        <p style="margin-bottom:24px">
+          <a href="mailto:guyw777@gmail.com" title="Répondre par e-mail" target="_blank" style="display:block; text-decoration:none; color:#1a1a1a; padding-top:12px; padding-bottom:12px; text-align:center; border-radius:4px; border:1px solid #1a1a1a">
+          Répondre par e-mail
+        </a>
+      </p>
+
+      <div style="margin-bottom:30px">
+    <table style="margin-bottom:24px">
+      <tr>
+        <td style="width:100px">
+          
+            <img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/df/3f/9c/df3f9c610e56ab2323978632a4f2029ff368ca36.jpg?rule=ad-thumb" alt="image de l'annonce" style="width:100px; border-radius:4px">
+        </td>
+        <td style="padding-left:24px">
+          <b>Maison de ville 4 pièces 60 m²</b><br>
+          <b><span style="color:#1a1a1a">177000 €</span></b>
+        </td>
+      </tr>
+    </table><p style="margin:8px 0">
+        <span style="color:#8191a0">Référence : </span>JC0369
+      </p><p style="margin:8px 0">
+      <span style="color:#8191a0">Lien : </span><a href="https://www.leboncoin.fr/ad/ventes_immobilieres/2866437373">https://www.leboncoin.fr/ad/ventes_immobilieres/2866437373</a>
+    </p>
+  </div>
+
+      <table style="background-color:#fef0e9; border-radius:4px">
+    <tr>
+      <td style="padding:48px 25px; font-size:16px">
+        <b>Découvrez le projet de Guyw dans votre espace professionnel</b><br><br>
+        <div style="padding:10px 50px; background-color:#f56b2a; text-align:center; border-radius:5px; display:inline-block">
+          <a href="https://www.leboncoin.fr/compte/pro/contact" style="text-decoration:none; color:#fff; font-size:14px">Découvrir</a>
+        </div>
+      </td>
+      <td style="width:260px; padding-right:23px">
+        <img src="https://email-static.leboncoin.fr/contact/adreply/contact-center.png" alt="Votre espace professionnel">
+      </td>
+    </tr>
+  </table><p style="line-height:1.4; margin-top:24px">
+        La personne qui vous a contacté ne connaîtra pas votre adresse e-mail tant que vous ne lui aurez pas répondu.
+      </p>
+      <p>Merci de votre confiance et à très bientôt,</p>
+      <p><strong>L'équipe leboncoin</strong></p>
+    </div>
+  </td>
+</tr>
+
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+
+</td>
+</tr>
+<tr style="background-color:#373b3f">
+  <td style="margin:auto">
+    
+    <table summary="" style="margin:auto" width="590" cellspacing="0" cellpadding="0" border="0" align="center">
+      <tbody>
+        <tr>
+          <td height="50"></td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://www.leboncoin.fr" title="leboncoin" target="_blank" style="text-decoration:none">
+              <img src="https://img8.leboncoin.fr/Emails_contact/logo-lbc-white.png" alt="leboncoin" style="display:block" width="224" border="0">
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td height="30" style="border-bottom:1px solid white"></td>
+        </tr>
+        <tr>
+          <td height="20"></td>
+        </tr>
+        <tr>
+          <td>
+            
+<table width="240" align="left" height="40" style="table-layout:fixed; margin-bottom:10px">
+  <tr>
+    <td width="28" height="24">
+      <a href="https://www.facebook.com/leboncoin-1565057520410527/" title="Facebook" target="_blank" style="text-decoration:none; border:none; display:inline-block; vertical-align:middle">
+        <img src="https://img8.leboncoin.fr/Emails_contact/facebook.png" alt="Facebook" style="display:block; line-height:normal; font-family:Arial; font-size:12px" width="24" height="24" border="0">
+      </a>
+    </td>
+    <td width="28" height="24" style="vertical-align:middle; padding:0 5px">
+      <a href="https://twitter.com/leboncoin?lang=fr" title="Twitter" target="_blank" style="text-decoration:none; border:none; display:inline-block; vertical-align:middle">
+        <img src="https://img8.leboncoin.fr/Emails_contact/twitter.png" alt="Twitter" style="display:block; line-height:normal; font-family:Arial; font-size:12px" width="24" height="24" border="0">
+      </a>
+    </td>
+    <td width="28" height="24" style="vertical-align:middle">
+      <a href="https://www.instagram.com/leboncoin/?hl=fr" title="Instagram" target="_blank" style="text-decoration:none; border:none; display:inline-block; vertical-align:middle">
+        <img src="https://img8.leboncoin.fr/Emails_contact/instagram.png" alt="Instagram" style="display:block; line-height:normal; font-family:Arial; font-size:12px" width="24" height="24" border="0">
+      </a>
+    </td>
+    <td></td>
+  </tr>
+</table>
+
+
+            
+<table align="right" height="40" style="table-layout:fixed">
+  <tr>
+    <td style="vertical-align:middle">
+      <a href="https://itunes.apple.com/fr/app/leboncoin/id484115113?mt=8" title="Apple Store" target="_blank" style="text-decoration:none; border:none">
+        <img src="https://img8.leboncoin.fr/Emails_contact/app_store_icon_fr.png" alt="Apple Store" style="display:block; line-height:normal; font-family:Arial; font-size:12px" width="122" height="40" border="0">
+      </a>
+    </td>
+    <td width="16"></td>
+    <td style="vertical-align:middle">
+      <a href="https://play.google.com/store/apps/details?id=fr.leboncoin&amp;hl=fr" title="Google Play" target="_blank" style="text-decoration:none; border:none">
+        <img src="https://img8.leboncoin.fr/Emails_contact/google_play_icon_fr.png" alt="Google Play" style="display:block; line-height:normal; font-family:Arial; font-size:12px" width="125" height="40" border="0">
+      </a>
+    </td>
+  </tr>
+</table>
+
+
+          </td>
+        </tr>
+        <tr>
+          <td height="20"></td>
+        </tr>
+        <tr>
+          <td align="left" style="font-family:arial, 'sans-serif'; font-size:14px; line-height:16px; font-weight:normal; color:white; text-align:left">
+            <a href="https://www.leboncoin.fr/dc/cgu/" style="color:white">Accès à nos conditions générales d’utilisation.
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td height="20"></td>
+        </tr>
+      </tbody>
+    </table>
+    
+  </td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="30"> </td>
+</tr>
+</tbody>
+</table>
+
+<img src="https://u17999851.ct.sendgrid.net/wf/open?upn=u001.vUoa-2BgPYjP4KaEwndFvWiZrytrBleLueV16dJ8tv0GVEkJHIHE-2BgSmDHsHDJTkQKqGYibz3mkLIkkEhZHsOeiATeAeihU5dd13pQqW4zciz4hZcDP0HEGVuCK5aCb-2BuzUaqtStYEglmtSEdnkg5DzFejXOGCk-2FgH-2BMYgQi5L4-2BrJmnQti7cMJPk6ukcjH6-2BNbJ6BUJP3pi-2FD-2B8Azru8OH5hjY-2Fzmy0-2B9oMQG94v6A0lFJk2eSPFdPSjOmruCb5EEz1mIjK84-2B2txBsD3WuS-2BUDjw44fmZWmk-2FSrKOSFVpj9zGuh5RBvtf9PZwNHHJAMCfF7yQHmUsWNGvHyljXqtynUqMCUorcvOTMhPG2k96ga8ULwRDlne8KONmiKZEHNhLtgMJpRIvm1XpGt7ePq0-2FUHYDMO6crtz5fYmQFMaDIB1y8ldnYOOCXsc9U14MXytUrXp9ZYdtRpaA7jRnqOd5lOge50K6-2Fsel2q47yMXeHd-2FZoZb-2BhqQj6J8BsxDxVuVYIc8yNEG8bIqugZO-2Fh5MPVJtPECF-2F8Q2mG3ciFQN6KyMUNSBZ45Oa9PqsQ3tcmNZ2zg0kc5tLdXKCvpHR72hjDJBlFc96ct2I3CN6jch87VH2ngtNb1IiAild3Rff4ISWc32jicvyNPwoAOhEL5zRK2pwvj6X2OZY6CmyRD6jZ4uTbx4k-2FWV6zl2ENousXrV9z-2FqO4-2BuRtnMc0NiDNB-2B3vkNtsEtzi-2BMNaQ0lkO1sFa3IukPy0-2F-2BfXjZgQsz9bJLxNqz-2FW-2BhX4yiDKgn9DH3MovOf2Alj8nHbxbHnK3GDtM-3D" alt="" width="1" height="1" border="0" style="height:1px !important; width:1px !important; border-width:0 !important; margin-top:0 !important; margin-bottom:0 !important; margin-right:0 !important; margin-left:0 !important; padding-top:0 !important; padding-bottom:0 !important; padding-right:0 !important; padding-left:0 !important">
+

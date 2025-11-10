@@ -1,0 +1,167 @@
+<flectra>
+     <template id="update_lead_form_template">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <h1>Votre projet immobilier:</h1>
+                <br></br>
+                <form t-attf-action="/strategimmo2/update_lead/{{ lead.access_token }}" method="post">  <!-- Remplacez my_module -->
+                    <div class="form-group">
+                    <h3>Vous souhaitez acheter pour ?</h3>
+                    <div>
+                        <input type="radio" id="se_loger" name="motif_achat" value="se_loger" t-att-checked="lead.motif_achat == 'se_loger'"/>
+                        <label class="mr-3" for="se_loger">Vous loger, ou</label>
+
+                        <input type="radio" id="investir" name="motif_achat" value="investir" t-att-checked="lead.motif_achat == 'investir'"/>
+                        <label for="investir">Réaliser un investissement Locatif</label>
+                    </div><br/>
+                        <div>
+                        <input type="checkbox" id="financement" name="financement" checked="checked" />
+                        <label for="financement">J'ai besoin d'un financement bancaire pour réaliser mon projet.</label>
+                    </div>
+
+                    <br></br>
+                    <div class="form-group">
+                        <h3>Envisagez-vous la vente de votre bien ?</h3>
+                         <div>Si oui, dans quelle ville ? <br/>(Merci d'indiquer simplement le code postal ci-dessous)</div>
+
+                        <input type="text" class="form-control" id="zip_vente" name="zip_vente" placeholder="Code postal du bien dont vous envisagez la vente"
+                           t-att-value="lead.zip_vente"
+                           pattern="[0-9]*"
+                           inputmode="numeric"
+                           onkeyup="this.value=this.value.replace(/[^\d]/g,''); document.getElementById('est_vendeur').value = this.value.length > 0 ? 'true' : 'false';" />
+                        <!-- Champ caché est_vendeur - attention à la valeur initiale -->
+                        <input type="hidden" id="est_vendeur" name="est_vendeur" t-att-value="'true' if lead.zip_vente else 'false'" />
+                    </div>
+                    <br></br>
+
+                    <h3>Vos informations personnelles:</h3>
+                        <br></br>
+                    <div class="form-group">
+                        <label for="firstname">Votre prénom:</label>
+                        <input type="text" class="form-control" id="firstname" name="firstname" placeholder="Votre prénom" t-att-value="lead.immo_data_firstname or ''"/>
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Votre nom:</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Votre nom" t-att-value="lead.contact_name or ''"/>
+
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Votre téléphone:</label>
+                        <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="Votre numéro de téléphone" t-att-value="lead.mobile or ''"/>
+                    </div>
+
+                </div>
+
+                <!-- Champ pour code postal vente -->
+
+
+                <!-- Champ caché est_vendeur -->
+                <input type="hidden" id="est_vendeur" name="est_vendeur" t-att-value="'true' if lead.zip_vente else 'false'"/>
+                <!-- Adaptez au champ d'adresse correct -->
+                    <!-- Ajoutez d'autres champs si nécessaire -->
+                    <button type="submit" class="btn btn-primary">Confirmer mon projet immobilier</button>
+                    <br/>
+                    <p> </p>
+                </form>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- Nouveau template pour la location -->
+    <template id="update_lead_location_template">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <h1>Votre projet locatif:</h1>
+                <br></br>
+                <form t-attf-action="/strategimmo2/update_lead/{{ lead.access_token }}" method="post">  <!-- Remplacez my_module -->
+                    <div class="form-group">
+
+                    <br></br>
+                    <div class="form-group">
+                        <h3>Vous cherchez aujourd'hui à louer un logement, <br></br>Mais vendez-vous aussi un bien ?</h3>
+                         <div>Si oui, dans quelle ville ? <br/>(Merci d'indiquer simplement le code postal ci-dessous)</div>
+
+                        <input type="text" class="form-control" id="zip_vente" name="zip_vente" placeholder="Code postal du bien dont vous envisagez la vente"
+                           t-att-value="lead.zip_vente"
+                           pattern="[0-9]*"
+                           inputmode="numeric"
+                           onkeyup="this.value=this.value.replace(/[^\d]/g,''); document.getElementById('est_vendeur').value = this.value.length > 0 ? 'true' : 'false';"/>
+
+                        <!-- Champ caché est_vendeur - attention à la valeur initiale -->
+                        <input type="hidden" id="est_vendeur" name="est_vendeur" t-att-value="'true' if lead.zip_vente else 'false'"/>
+                    </div>
+                    <br></br>
+                    <h3>Vos informations personnelles:</h3>
+                        <br></br>
+                    <div class="form-group">
+                        <label for="firstname">Votre prénom:</label>
+                        <input type="text" class="form-control" id="firstname" name="firstname" placeholder="Votre prénom" t-att-value="lead.immo_data_firstname or ''"/>
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Votre nom:</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Votre nom" t-att-value="lead.contact_name or ''"/>
+
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Votre téléphone:</label>
+                        <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="Votre numéro de téléphone" t-att-value="lead.mobile or ''"/>
+                    </div>
+
+                </div>
+
+                <!-- Champ pour code postal vente -->
+
+
+                <!-- Champ caché est_vendeur -->
+                <input type="hidden" id="est_vendeur" name="est_vendeur" t-att-value="'true' if lead.zip_vente else 'false'"/>
+                <!-- Adaptez au champ d'adresse correct -->
+                    <!-- Ajoutez d'autres champs si nécessaire -->
+                    <button type="submit" class="btn btn-primary">Confirmer mon projet locatif</button>
+                    <br/>
+                    <p> </p>
+                </form>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- Template de succès  -->
+    <template id="update_lead_success_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <div class="alert alert-success">
+                    <h3>Succès !</h3>
+                    <br/>
+                    <br/>
+                    <p>"Informations enregistrées.</p>
+                    <br/>
+                    <br/>
+                    <h4>Nous revenons vers vous rapidement ...</h4>
+                    <br/>
+                    <!-- <p><t t-esc="message"/></p>
+                    <a href="/strategimmo2/update_lead/{{ lead.access_token }}" class="btn btn-primary">Retour au formulaire</a> -->
+                </div>
+            </div>
+        </t>
+    </template>
+
+     <!-- Template de déjà mis à jour  -->
+    <template id="update_lead_maj_done_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <div class="alert alert-success">
+                    <h3>Vos informations ont déjà été mises à jour !</h3>
+                    <br/>
+                    <br/>
+                    <h4>Nous revenons vers vous rapidement ...</h4>
+                    <br/>
+                    <!-- <p><t t-esc="message"/></p>
+                    <a href="/strategimmo2/update_lead/{{ lead.access_token }}" class="btn btn-primary">Retour au formulaire</a> -->
+                </div>
+            </div>
+        </t>
+    </template>
+</flectra>

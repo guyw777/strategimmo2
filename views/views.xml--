@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+
+        <record id="crm_lead_view_form2" model="ir.ui.view">
+            <!-- Fiche piste  -->
+            <field name="inherit_id" ref="crm.crm_lead_view_form" />
+
+            <field name="model">crm.lead</field>
+
+            <field name="arch" type="xml">
+
+
+              <xpath expr="/form/sheet/group/group[2]" position="after">
+                 <separator string="General" colspan="2" />
+                  <group name="opportunity_partner2">
+                      <field name="type_prospect"/>
+                      <field name="demand"/>
+                      <field name="produit"/>
+                      <field name="proprio"/>
+                      <field name="proprio_actif"/>
+                      <field name="demandeur"/>
+                      <field name="demandeur_actif"/>
+                      <field name="fournisseur"/>
+                      <field name="activite_pro"/>
+                      <field name="origine"/>
+                      <field name="origine2"/>
+                  </group>
+                  <group>
+                      <field name="mailing"/>
+                      <field name="e_mailing"/>
+                      <field name="magazine"/>
+                      <field name="langue1"/>
+                      <field name="langue2"/>
+                      <field name="extranet"/>
+                      <field name="date_cree"/>
+                      <field name="date_maj"/>
+                      <field name="telecopie"/>
+                       <!--<field name="naissance1"/>
+		  	               <field name="lieu1"/>
+			              <field name="nationalite1"/>   -->
+                  </group>
+
+                  <group colspan="2" col="2">
+
+                      <group name="contact1" string="Contact 1" >
+                        <field name="title" string="Civilité"/>
+                        <field name="contact_name" string="Nom"/>
+                        <!-- <field name="contact_lastname2"/> -->
+                        <field name="function" string="Profession"/>
+                        <field name="email_from" string="Courriel"/>
+                        <field name="mobile" string="Mobile"/>
+                        <field name="naissance1" string="Date de Naissance"/>
+                        <field name="lieu1" string="Lieu de Naissance"/>
+                        <field name="nationalite1" string="Nationalité"/>
+                      </group>
+                      <group name="contact2" string="Contact 2" >
+                         <!--  <field string=" "/>   -->
+                         <field name="title2" string="Civilité"/>
+                         <field name="contact_name2" string="Nom"/>
+                         <!-- <field name="contact_lastname2"/> -->
+                         <field name="profession2" string="Profession"/>
+                         <field name="email2" string="Courriel"/>
+                         <field name="mobile2" string="Mobile"/>
+                         <field name="naissance2" string="Date de Naissance"/>
+                         <field name="lieu2" string="Lieu de Naissance"/>
+                         <field name="nationalite2" string="Nationalité"/>
+                      </group>
+                  </group>
+              </xpath>
+
+              <xpath expr="/form/sheet/notebook/page" position="before">
+                  <page name="produit" string="Produit" attrs="{'invisible': [('produit', '=', False)]}">
+                      <group colspan="2" col="2">
+                      <group>
+                          <field name="prod_etape"/>
+                          <field name="prod_categorie"/>
+                          <field name="prod_type"/>
+                          <field name="prod_rue"/>
+                          <field name="prod_rue2"/>
+                          <field name="prod_residence"/>
+                          <field name="prod_ville"/>
+                          <field name="prod_quartier"/>
+                          <field name="prod_pays"/>
+                          <field name="prod_etage"/>
+                          <field name="prod_montant"/>
+                          <field name="prod_date_compromis"/>
+                          <field name="prod_numero_clef"/>
+                          <field name="prod_co_agent"/>
+                      </group>
+                      <group>
+                          <field name="prod_montant_proprio"/>
+                          <field name="prod_prix"/>
+                          <field name="prod_monnaie"/>
+                          <field name="prod_pieces"/>
+                          <field name="prod_chambre"/>
+                          <field name="prod_surface"/>
+                          <field name="prod_unite"/>
+                          <field name="prod_honoraire_proprietaire"/>
+                          <field name="prod_honoraire_acheteur"/>
+                          <field name="prod_mandat_type"/>
+                          <field name="prod_mandat_reference"/>
+                          <field name="prod_debut_mandat"/>
+                          <field name="prod_fin_mandat"/>
+                      </group>
+                      </group>
+                  </page>
+                  <page name="demande" string="Demande" attrs="{'invisible': [('demand', '=', False)]}">
+                     <group colspan="2" col="2">
+                         <group>
+                             <field name="dm_classification" string="Classification"/>
+                             <field name="dm_co_agence" string="Co-Agence"/>
+                             <field name="dm_categorie" string="Catégorie"/>
+                             <field name="dm_type" string="Type"/>
+                             <field name="dm_prix_min" string="Prix minimum"/>
+                             <field name="dm_prix_max" string="Prix Maximum"/>
+                             <field name="dm_monnaie" string="Monnaie"/>
+                             <field name="dm_pieces" string="Pièces"/>
+                             <field name="dm_surface_min" string="Surface Min."/>
+                             <field name="dm_surface_max" string="Surface Max."/>
+                             <field name="dm_unite" string="Unité"/>
+                         </group>
+                         <group>
+                             <field name="dm_ville" string="Ville"/>
+                             <field name="dm_quartier" string="Quartier"/>
+                             <field name="dm_action" string="Action"/>
+                             <field name="dm_commentaire" string="Commentaire"/>
+                             <field name="dm_criteres_compl" string="Critères Complémentaires"/>
+                         </group>
+                     </group>
+                  </page>
+              </xpath>
+
+            </field>
+        </record>
+
+<!--
+    <record id="action_email_fiche" model="ir.actions.server">
+        <field name="name">Envoi de la fiche au vendeur</field>
+        <field name="model_id" ref="model_crm_lead"/>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="state">code</field>
+        <field name="code">
+            for rec in records:
+                action = rec.action_email_fiche_send()
+        </field>
+    </record>
+    -->
+
+     <!--  <record id="crm_leadtree_view_form2" model="ir.ui.view">
+          <field name="inherit_id" ref="crm.crm_case_tree_view_leads" />
+          <field name="model">crm.lead</field>
+         <field name="arch" type="xml">
+              <xpath expr="/tree/field[@name='contact_name']" position="before">
+                  <field name="contact_lastname" string="Nom"/>
+
+              </xpath>
+              <xpath expr="/tree/field[@name='contact_name']" position="replace">
+                  <field name="contact_name" string="Prénom"/>
+
+              </xpath>
+
+          </field>
+      </record>  -->
+
+              <record id="crm_activitepro_view_form" model="ir.ui.view">
+            <field name="name">crm.activitepro.form</field>
+            <field name="model">crm.activitepro</field>
+            <field name="arch" type="xml">
+                <form string="Channel">
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+       <!-- Configuration/Lead & Opporotunities/Activitepro Menu -->
+        <record id="crm_activitepro_action" model="ir.actions.act_window">
+            <field name="name">Activité Professionnelle</field>
+            <field name="res_model">crm.activitepro</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle activité pro.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_activitepro"
+            action="crm_activitepro_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="7"/>
+
+             <!-- Configuration/Lead & Opporotunities/typeprospect Menu -->
+        <record id="crm_typeprospect_action" model="ir.actions.act_window">
+            <field name="name">Type de Prospects</field>
+            <field name="res_model">crm.typeprospect</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir un nouveau type de prospect.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_typeprospect"
+            action="crm_typeprospect_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="8"/>
+
+       <!-- Configuration/Lead & Opportunities/classification demande Menu -->
+        <record id="crm_dm_classification_action" model="ir.actions.act_window">
+            <field name="name">Classification Demandes</field>
+            <field name="res_model">crm.dm_classification</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle classification de demande.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_dm_classification"
+            action="crm_dm_classification_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="9"/>
+
+       <!-- Configuration/Lead & Opporotunities/type demande Menu
+        <record id="crm_dm_type_action" model="ir.actions.act_window">
+            <field name="name">Types Demandes</field>
+            <field name="res_model">crm.dm_type</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir un nouveau type de demande.
+              </p>
+            </field>
+        </record>  -->
+
+      <!--  <menuitem
+            id="menu_crm_dm_type"
+            action="crm_dm_type_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="10"/>   -->
+
+       <!-- Configuration/Lead & Opporotunities/cat demande Menu -->
+        <record id="crm_dm_categorie_action" model="ir.actions.act_window">
+            <field name="name">Cat. Demandes</field>
+            <field name="res_model">crm.dm_categorie</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle catégorie de demande.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_dm_categorie"
+            action="crm_dm_categorie_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="11"/>
+
+       <!-- Configuration/Lead & Opporotunities/type produit Menu -->
+        <record id="crm_prod_type_action" model="ir.actions.act_window">
+            <field name="name">Types de Produits</field>
+            <field name="res_model">crm.prod_type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir un nouveau type de produit.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_prod_type"
+            action="crm_prod_type_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="12"/>
+
+       <!-- Configuration/Lead & Opporotunities/cat produit Menu -->
+        <record id="crm_prod_categorie_action" model="ir.actions.act_window">
+            <field name="name">Catégories de Produits</field>
+            <field name="res_model">crm.prod_categorie</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle catégorie de produit.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_prod_categorie"
+            action="crm_prod_categorie_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="13"/>
+
+       <!-- Configuration/Lead & Opporotunities/etape produit Menu -->
+        <record id="crm_prod_etape_action" model="ir.actions.act_window">
+            <field name="name">Etapes de Produits</field>
+            <field name="res_model">crm.prod_etape</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle étape de produit.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_prod_etape"
+            action="crm_prod_etape_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="14"/>
+
+       <!-- Configuration/Lead & Opporotunities/langue Menu -->
+        <record id="crm_langue_action" model="ir.actions.act_window">
+            <field name="name">Langues des prospects</field>
+            <field name="res_model">crm.langue</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle langue de prospects.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_langue"
+            action="crm_langue_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="15"/>
+
+ <!--       <record id="res_config_settings_view_form" model="ir.ui.view">
+	       <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+	       <field name="model">res.config.settings</field>
+           <field name="name">Configuration: Strategimmo</field>
+	       <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="STRATEGIMMO" string="STRATEGIMMO" data-key="strategimmo" groups="sales_team.group_sale_manager">
+                    <h2>STRATEGIMMO</h2>
+                   <div class="row mt16 o_settings_container">
+                        <div class="col-xs-12 col-md-6 o_setting_label" id="strategimmo">
+                            <div class="o_setting_left_pane">
+                                <field name="crm_financement_nom" active="True"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="crm_financement_nom" class="oe_inline"/>
+                                <div class="text-muted">
+                                    Entrez le nom du partenaire financier à qui envoyer les fiches client
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-md-6 o_setting_label" id="crm_lead">
+                            <div class="o_setting_left_pane">
+                                <field name="crm_financement_email" class="oe_inline"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="crm_financement_email"/>
+                                <div class="text-muted">
+                                    Entrez le courriel du partenaire financier à qui envoyer les fiches client
+                                </div>
+                            </div>
+                        </div>
+		             </div>
+		          </div>
+
+                </xpath>
+              </field>
+
+
+            </record> -->
+
+
+
+
+
+
+</flectra>

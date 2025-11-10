@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+    <data>
+        <!-- Action pour le menu -->
+        <record id="action_lead_source_analysis" model="ir.actions.act_window">
+            <field name="name">Analyse des Leads par Source</field>
+            <field name="res_model">crm.lead.source.analysis</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="target">current</field>
+        </record>
+                <!-- Vue Sector Analysis -->
+        <record id="action_lead_sector_analysis" model="ir.actions.act_window">
+            <field name="name">Analyse par Secteur</field>
+            <field name="res_model">crm.lead.sector.analysis</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="target">current</field>
+        </record>
+
+               <!-- Vue List des Vendeurs -->
+        <record id="action_lead_vendors_list" model="ir.actions.act_window">
+            <field name="name">Liste des Vendeurs par Secteur</field>
+            <field name="res_model">crm.lead</field>
+            <field name="view_mode">tree</field>
+            <field name="domain">[('est_vendeur', '=', True), ('annonce', '=', True)]</field>
+        </record>
+
+        <record id="view_lead_vendors_tree" model="ir.ui.view">
+            <field name="name">crm.lead.vendors.tree</field>
+            <field name="model">crm.lead</field>
+            <field name="arch" type="xml">
+                <tree string="Vendeurs par Secteur">
+                    <field name="create_date"/>
+                    <field name="source"/>
+                    <field name="contact_name"/>
+                    <field name="mobile"/>
+                    <field name="sector_id"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Menu item -->
+         <menuitem
+            id="menu_lead_vendors_list"
+            name="Liste des Vendeurs"
+            parent="crm.crm_menu_report"
+            action="action_lead_vendors_list"
+            sequence="22"/>
+
+        <menuitem
+            id="menu_lead_source_analysis"
+            name="Analyse des Sources"
+            parent="crm.crm_menu_report"
+            action="action_lead_source_analysis"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_lead_sector_analysis"
+            name="Analyse par Secteur"
+            parent="crm.crm_menu_report"
+            action="action_lead_sector_analysis"
+            sequence="21"/>
+
+        <!-- Vue Pivot -->
+        <record id="view_lead_source_analysis_pivot" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.pivot</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Sources">
+                    <field name="source" type="row"/>
+                    <field name="total_leads" type="measure"/>
+                    <field name="updated_leads" type="measure"/>
+                    <field name="seller_leads" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Graph -->
+        <record id="view_lead_source_analysis_graph" model="ir.ui.view">
+            <field name="name">crm.lead.source.analysis.graph</field>
+            <field name="model">crm.lead.source.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Analyse des Sources" type="bar">
+                    <field name="source"/>
+                    <field name="total_leads"/>
+                    <field name="updated_leads"/>
+                    <field name="seller_leads"/>
+                </graph>
+            </field>
+        </record>
+        <record id="view_lead_sector_analysis_pivot" model="ir.ui.view">
+            <field name="name">crm.lead.sector.analysis.pivot</field>
+            <field name="model">crm.lead.sector.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse par Secteur">
+                    <field name="sector_id" type="row"/>
+                    <field name="source" type="col"/>
+                    <field name="vendeur_count" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Graph Secteur -->
+        <record id="view_lead_sector_analysis_graph" model="ir.ui.view">
+            <field name="name">crm.lead.sector.analysis.graph</field>
+            <field name="model">crm.lead.sector.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Analyse par Secteur" type="bar">
+                    <field name="sector_id"/>
+                    <field name="source"/>
+                    <field name="vendeur_count"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Template de rapport pour l'analyse par secteur -->
+        <template id="report_lead_source_analysis">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Analyse des Leads par Source et Secteur</h2>
+
+                        <!-- Tableau principal des statistiques -->
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Source</th>
+                                    <th>Total Leads</th>
+                                    <th>Mises à jour</th>
+                                    <th>Vendeurs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="get_source_data()" t-as="source">
+                                    <tr>
+                                        <td><t t-esc="source"/></td>
+                                        <td><t t-esc="source_data[source]['total']"/></td>
+                                        <td><t t-esc="source_data[source]['updated']"/></td>
+                                        <td><t t-esc="source_data[source]['sellers']"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Tableau des secteurs -->
+                        <h3>Répartition par Secteur</h3>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Secteur</th>
+                                    <th>LeBonCoin</th>
+                                    <th>SeLoger</th>
+                                    <th>Figaro Immobilier</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="get_sector_data()" t-as="sector">
+                                    <tr>
+                                        <td><t t-esc="sector['sector_name']"/></td>
+                                        <t t-set="total" t-value="0"/>
+                                        <t t-foreach="['LeBonCoin', 'SeLoger', 'Figaro Immobilier']" t-as="src">
+                                            <td>
+                                                <t t-set="count" t-value="sector.get(src, 0)"/>
+                                                <t t-set="total" t-value="total + count"/>
+                                                <t t-esc="count"/>
+                                            </td>
+                                        </t>
+                                        <td><t t-esc="total"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</flectra>

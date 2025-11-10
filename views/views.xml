@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+
+    <record id="view_model_filter" model="ir.ui.view">
+    <field name="name">model.filter</field>
+    <field name="model">crm.lead</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="motif_achat" filter_domain="[('motif_achat', '=', 'investir')]"/>
+        </search>
+    </field>
+</record>
+
+    <record id="crm_case_kanban_view_leads_inherit2" model="ir.ui.view">
+    <field name="name">crm.lead.kanban.financement</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+    <field name="arch" type="xml">
+        <!-- Ajouter les champs nécessaires -->
+        <field name="activity_state" position="after">
+            <field name="financement"/>
+            <field name="financement_lead_id"/>
+            <field name="is_financement_lead"/>
+            <field name="financement_state"/>
+            <field name="financement_icon"/>
+        </field>
+
+        <!-- Ajouter l'icône dans la vue Kanban -->
+        <xpath expr="//div[hasclass('oe_kanban_bottom_left')]" position="inside">
+            <span t-if="record.financement_icon.raw_value" t-raw="record.financement_icon.raw_value" title="Financement"/>
+                        <!-- Ajout temporaire pour débogage
+            <small t-if="record.financement.raw_value" class="text-muted ml-2">Fin</small>-->
+        </xpath>
+    </field>
+</record>
+
+    <record id="crm_lead_view_form2" model="ir.ui.view">
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="replace">
+                <form class="o_lead_opportunity_form" js_class="crm_form">
+                    <header>
+                        <button name="action_set_won_rainbowman" string="Marquer comme Gagné" type="object" class="oe_highlight" attrs="{'invisible': ['|','|', ('active','=',False), ('probability', '=', 100), ('type', '=', 'lead')]}"/>
+                        <button name="168" string="Mark Lost" type="action" class="oe_highlight" context="{'default_lead_id': active_id}" attrs="{'invisible': ['|', ('type', '=', 'lead'),('active', '=', False),('probability', '&lt;', 100)]}"/>
+                        <button name="169" string="Convert to Opportunity" type="action" help="Convert to Opportunity" class="oe_highlight" attrs="{'invisible': ['|', ('type', '=', 'opportunity'), ('active', '=', False)]}"/>
+                        <button name="toggle_active" string="Restore" type="object" attrs="{'invisible': ['|', ('probability', '&gt;', 0), ('active', '=', True)]}"/>
+                        <button name="action_set_lost" string="Marquer comme Perdu" type="object" attrs="{'invisible': ['|', ('type', '=', 'opportunity'), '&amp;', ('probability', '=', 0), ('active', '=', False)]}"/>
+                        <field name="stage_id" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}" domain="['|', ('team_id', '=', team_id), ('team_id', '=', False)]" attrs="{'invisible': ['|', ('active', '=', False), ('type', '=', 'lead')]}"/>
+
+                    </header>
+                    <div class="text-center alert alert-primary oe_edit_only" role="alert" attrs="{'invisible': ['|', ('ribbon_message', '=', False), ('ribbon_message', '=', '')]}">
+                        <field name="ribbon_message"/>
+                    </div>
+                    <sheet>
+                        <field name="active" invisible="1"/>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_schedule_meeting" type="object" class="oe_stat_button" icon="fa-calendar" context="{'partner_id': partner_id}" attrs="{'invisible': [('type', '=', 'lead')]}">
+                                <div class="o_stat_info">
+                                    <field name="meeting_count" class="o_stat_value"/>
+                                    <span class="o_stat_text" attrs="{'invisible': [('meeting_count', '&lt;', 2)]}"> Meetings</span>
+                                    <span class="o_stat_text" attrs="{'invisible': [('meeting_count', '&gt;', 1)]}"> Meeting</span>
+                                </div>
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Lost" bg_color="bg-danger" attrs="{'invisible': ['|', ('probability', '&gt;', 0), ('active', '=', True)]}"/>
+                        <widget name="web_ribbon" title="Won" attrs="{'invisible': [('probability', '&lt;', 100)]}"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only" string="Lead" attrs="{'invisible': [('type', '=', 'opportunity')]}"/>
+                            <label for="name" class="oe_edit_only" attrs="{'invisible': [('type', '=', 'lead')]}"/>
+                            <h1><field name="name" placeholder="e.g. Product Pricing"/></h1>
+                            <h2 class="o_row no-gutters align-items-end">
+                                <div class="col" attrs="{'invisible': [('type', '=', 'lead')]}">
+                                    <label for="expected_revenue" class="oe_edit_only"/>
+                                    <div class="o_row">
+                                        <field name="company_currency" invisible="1"/>
+                                        <field name="expected_revenue" class="oe_inline" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                                        <span class="oe_grey p-2" groups="crm.group_use_recurring_revenues"> + </span>
+                                        <span class="oe_grey p-2" groups="!crm.group_use_recurring_revenues"> at </span>
+                                    </div>
+                                </div>
+                                <div class="col" attrs="{'invisible': [('type', '=', 'lead')]}" groups="crm.group_use_recurring_revenues">
+                                    <div class="o_row">
+                                        <field name="recurring_revenue" class="pr-2 oe_inline" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                                    </div>
+                                </div>
+                                <div class="col" attrs="{'invisible': [('type', '=', 'lead')]}" groups="crm.group_use_recurring_revenues">
+                                    <div class="o_row">
+                                        <field name="recurring_plan" class="oe_inline" placeholder="E.g. Monthly" attrs="{'required': [('recurring_revenue', '!=', 0)]}" options="{'no_create': True, 'no_open': True}"/>
+                                        <span class="oe_grey p-2"> at </span>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="oe_edit_only d-flex align-items-center">
+                                        <label for="probability"/>
+                                        <button class="btn btn-link" name="action_set_automated_probability" type="object" attrs="{'invisible': [('is_automated_probability', '=', True)]}">
+                                            <i class="fa fa-gear" role="img" title="Switch to automatic probability" aria-label="Switch to automatic probability"/>
+                                        </button>
+                                        <small class="oe_grey h6 mb0" attrs="{'invisible': [('is_automated_probability', '=', True)]}">
+                                            <field class="mb0" name="automated_probability" force_save="1"/> %
+                                        </small>
+                                    </div>
+                                    <div id="probability" class="o_row d-flex">
+                                        <field name="is_automated_probability" invisible="1"/>
+                                        <field name="probability" widget="float" class="oe_inline"/>
+                                        <span class="oe_grey"> %</span>
+                                        <field name="type" invisible="1"/>
+                                        <field name="team_id" invisible="1"/>
+                                        <field name="partner_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="contact_name" invisible="1"/>
+                                        <field name="title" invisible="1"/>
+                                        <field name="function" invisible="1"/>
+                                        <field name="mobile" invisible="1"/>
+                                        <field name="user_id" invisible="1"/>
+
+                                    </div>
+                                </div>
+                            </h2>
+                        </div>
+
+                        <group>
+
+                            <group name="lead_partner" attrs="{'invisible': [('type', '=', 'opportunity')]}">
+
+                            </group>
+
+                            <group  colspan="2" col="2">
+
+
+                            </group>
+
+                        </group>
+                        <notebook>
+                                <page string="Internal Notes" name="Notes internes">
+                                    <field name="description" placeholder="Add a description..."/>
+                                </page>
+                            </notebook>
+                    </sheet>
+                   <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+                </form>
+            </xpath>
+        </field>
+    </record>
+
+              <record id="crm_activitepro_view_form" model="ir.ui.view">
+            <field name="name">crm.activitepro.form</field>
+            <field name="model">crm.activitepro</field>
+            <field name="arch" type="xml">
+                <form string="Channel">
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- modification du menu clients crm : pas les collab -->
+
+       <!-- Configuration/Lead & Opporotunities/Activitepro Menu -->
+        <record id="crm_activitepro_action" model="ir.actions.act_window">
+            <field name="name">Activité Professionnelle</field>
+            <field name="res_model">crm.activitepro</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle activité pro.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_activitepro"
+            action="crm_activitepro_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="7"/>
+
+             <!-- Configuration/Lead & Opporotunities/typeprospect Menu -->
+        <record id="crm_typeprospect_action" model="ir.actions.act_window">
+            <field name="name">Type de Prospects</field>
+            <field name="res_model">crm.typeprospect</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir un nouveau type de prospect.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_typeprospect"
+            action="crm_typeprospect_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="8"/>
+
+        <menuitem
+            id="menu_crm_dm_classification"
+            action="crm_dm_classification_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="9"/>
+    <!--
+    <button name="dpe_url" type="object" string="Carte DPE" class="oe_highlight"/>
+    -->
+       <!-- Configuration/Lead & Opportunities/classification demande Menu -->
+        <record id="crm_dm_classification_action" model="ir.actions.act_window">
+            <field name="name">Classification Demandes</field>
+            <field name="res_model">crm.dm_classification</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle classification de demande.
+              </p>
+            </field>
+        </record>
+
+    <record id="action_open_external_url" model="ir.actions.act_url">
+        <field name="name">DPE</field>
+        <field name="url">https://strategimmo.eu/dpe</field>
+        <field name="target">new</field> <!-- 'new' pour un nouvel onglet -->
+    </record>
+
+    <menuitem id="menu_open_url"
+              name="Carte DPE"
+              action="action_open_external_url"
+              parent="crm.crm_menu_root"
+              sequence="100"/>
+
+       <!-- Configuration/Lead & Opporotunities/cat demande Menu -->
+        <record id="crm_dm_categorie_action" model="ir.actions.act_window">
+            <field name="name">Cat. Demandes</field>
+            <field name="res_model">crm.dm_categorie</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle catégorie de demande.
+              </p>
+            </field>
+        </record>
+
+
+        <menuitem
+            id="menu_crm_dm_categorie"
+            action="crm_dm_categorie_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="11"/>
+
+       <!-- Configuration/Lead & Opporotunities/type produit Menu -->
+        <record id="crm_prod_type_action" model="ir.actions.act_window">
+            <field name="name">Types de Produits</field>
+            <field name="res_model">crm.prod_type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir un nouveau type de produit.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_prod_type"
+            action="crm_prod_type_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="12"/>
+
+       <!-- Configuration/Lead & Opporotunities/cat produit Menu -->
+        <record id="crm_prod_categorie_action" model="ir.actions.act_window">
+            <field name="name">Catégories de Produits</field>
+            <field name="res_model">crm.prod_categorie</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle catégorie de produit.
+              </p>
+            </field>
+        </record>
+
+<!--
+     <record id="mailing_mailing_view_form_source2" model="ir.ui.view">
+        <field name="name">mailing.mailing.view.form.inherit.source2</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mailing_domain']" position="before">
+                <label for="exclude_source2" string="Exclure Immodata"/>
+                <field name="exclude_source2"/>
+            </xpath>
+        </field>
+    </record>
+-->
+<record id="group_read_users_signature" model="res.groups">
+    <field name="name">Lecture des signatures utilisateurs</field>
+    <!-- Utilisez une catégorie appropriée, par exemple celle du CRM -->
+    <field name="category_id" ref="base.module_category_sales_crm"/>
+    <!-- Ajoutez une description explicative -->
+    <field name="comment">Permet aux utilisateurs de lire les signatures d'autres utilisateurs dans les emails</field>
+</record>
+
+<record id="access_res_users_signature_read" model="ir.model.access">
+    <field name="name">res.users signature read</field>
+    <field name="model_id" ref="base.model_res_users"/>
+    <field name="group_id" ref="group_read_users_signature"/>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="0"/>
+    <field name="perm_create" eval="0"/>
+    <field name="perm_unlink" eval="0"/>
+</record>
+
+<!-- Ajouter le groupe à tous les utilisateurs du CRM -->
+<record id="sales_team.group_sale_salesman" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('group_read_users_signature'))]"/>
+</record>
+        <menuitem
+            id="menu_crm_prod_categorie"
+            action="crm_prod_categorie_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="13"/>
+
+       <!-- Configuration/Lead & Opporotunities/etape produit Menu -->
+        <record id="crm_prod_etape_action" model="ir.actions.act_window">
+            <field name="name">Etapes de Produits</field>
+            <field name="res_model">crm.prod_etape</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle étape de produit.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_prod_etape"
+            action="crm_prod_etape_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="14"/>
+
+       <!-- Configuration/Lead & Opporotunities/langue Menu -->
+        <record id="crm_langue_action" model="ir.actions.act_window">
+            <field name="name">Langues des prospects</field>
+            <field name="res_model">crm.langue</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Cliquez pour définir une nouvelle langue de prospects.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_crm_langue"
+            action="crm_langue_action"
+            parent="crm.menu_crm_config_lead"
+            sequence="15"/>
+
+
+
+</flectra>

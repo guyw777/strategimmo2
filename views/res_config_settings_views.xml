@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+    <record id="res_config_settings_view_form_strategimmo2" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.strategimmo2</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='qualification_setting_container']" position="after">
+                <div class="o_settings_right_pane">
+                    <h2>Estimations Immo-Data et Annonces</h2>
+                    <div class="row mt16 o_settings_container">
+                       <div class="col-xs-12 col-md-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label string="Commercial par défaut pour les prospects vendeurs" for="vendeur_default_user"/>
+                                <div class="text-muted">
+                                    Commercial par défaut pour les prospects vendeurs quand aucun commercial ne peut être sélectionné à partir des secteurs
+                                </div>
+                                <field name="vendeur_default_user" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt16 o_settings_container">
+                       <div class="col-xs-12 col-md-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="responsable_invest_email" string="Responsable Investissements Locatifs"/>
+                                <div class="text-muted">
+                                    Email du responsable qui recevra les notifications d'investissement locatif
+                                </div>
+                                <field name="responsable_invest_email" class="o_field_email"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt16 o_settings_container">
+                       <div class="col-xs-12 col-md-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="responsable_invest_email_cc" string="CC Investissements Locatifs"/>
+                                <div class="text-muted">
+                                    Emails en copie pour les notifications d'investissement locatif
+                                </div>
+                                <field name="responsable_invest_email_cc" class="o_field_email"/>
+                                <div class="text-muted">
+                                    Emails en copie2 pour les notifications d'investissement locatif
+                                </div>
+                                <field name="responsable_invest_email_cc2" class="o_field_email"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt16 o_settings_container">
+                       <div class="col-xs-12 col-md-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="responsable_finance_user" string="Financements Bancaires"/>
+                                <div class="text-muted">
+                                    Responsable des financements
+                                </div>
+                                <field name="responsable_finance_user"/>
+                                <div class="text-muted">
+                                    Société par défaut pour les opportunités
+                                </div>
+                                <field name="company_default" />
+                                <div class="text-muted">
+                                    Société par défaut pour les financements
+                                </div>
+                                <field name="company_financement" />
+                                <div class="text-muted">
+                                    Equipe par défaut pour les financements
+                                </div>
+                                <field name="team_finance" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NOUVELLE SECTION POUR PROCESSUS SIMPLE -->
+                    <h2>Gestion des emails entrants</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-xs-12 col-md-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="simple_lead_fetchmail_ids" string="Serveurs email pour processus simple"/>
+                                <div class="text-muted">
+                                    Sélectionnez les serveurs email dont les messages entrants seront convertis
+                                    directement en opportunités avec la première étape de l'équipe commerciale
+                                    (sans traitement des annonces Leboncoin, SeLoger, Figaro)
+                                </div>
+                                <field name="simple_lead_fetchmail_ids"
+                                       widget="many2many_tags"
+                                       placeholder="Sélectionnez les serveurs email..."/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </xpath>
+        </field>
+    </record>
+</flectra>

@@ -1,0 +1,24 @@
+Explanation:
+
+handle_lead_creation Function:
+
+This function checks if the lead's name contains the string "your_specific_string".
+It retrieves the first email attachment from the lead's messages.
+It parses the email using self.parse_email and extracts relevant data.
+It updates the lead with the parsed data using lead.write().
+It sends a confirmation email using self.send_confirmation_email.
+create Method Override in crm.lead:
+
+This override calls self.env['email.parser'].handle_lead_creation(lead) after the lead is created using super(CrmLead, self).create(vals).
+parse_email Function:
+
+This function needs to be modified to extract the specific data you need from the email (Phone, Name, City).
+send_confirmation_email Function:
+
+This function should be modified to use the updated lead data and send the confirmation email to the lead's email address.
+Key Points:
+
+Replace "your_specific_string" with your actual trigger string.
+Make sure the email_template_opportunity_confirmation template exists and contains the correct email body content.
+Consider adding error handling and validation to make the process more robust.
+The email parsing logic in parse_email will depend on the format of the emails you expect to receive. You'll need to adjust this based on your specific use case.

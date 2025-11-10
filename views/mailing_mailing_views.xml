@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flectra>
+    <!-- Vue principale pour le suivi des mailings -->
+    <record model="ir.ui.view" id="view_mail_mass_mailing_form_followup_clean">
+        <field name="name">mailing.mailing.form.followup.clean</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Ajouter boutons statistiques dans la button_box -->
+            <xpath expr="//button[@name='action_view_bounced']" position="after">
+                <button name="action_create_followup_mailing"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-share"
+                    attrs="{'invisible': ['|', ('state', 'in', ('draft','test')), ('opened', '=', 0)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">Suivi</span>
+                        <span class="o_stat_text">Créer</span>
+                    </div>
+                </button>
+                <button name="action_view_followup_mailings"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-level-down"
+                    attrs="{'invisible': [('child_mailing_count', '=', 0)]}">
+                    <field name="child_mailing_count" string="Suivis" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <!-- Ajouter onglet Suivi -->
+            <xpath expr="//page[@name='settings']" position="after">
+                <page string="Suivi" name="followup_clean" attrs="{'invisible': [('state', 'in', ('draft','test'))]}">
+                    <group>
+                        <group string="Mailing Parent" attrs="{'invisible': [('parent_mailing_id', '=', False)]}">
+                            <field name="parent_mailing_id" readonly="1"/>
+                        </group>
+                        <group string="Statistiques" attrs="{'invisible': [('sent', '=', 0)]}">
+                            <div class="o_form_label">Analyse des destinataires</div>
+                            <div>
+                                <field name="opened" readonly="1" class="oe_inline"/> ont ouvert l'email
+                            </div>
+                            <div>
+                                <field name="clicked" readonly="1" class="oe_inline"/> ont cliqué dans l'email
+                            </div>
+                            <div class="text-success" style="font-weight: bold; margin-top: 10px;">
+                                Destinataires éligibles pour un suivi de relance
+                            </div>
+                        </group>
+                    </group>
+
+                    <!-- Mailings de suivi existants -->
+                    <group string="Mailings de Suivi Créés" attrs="{'invisible': [('child_mailing_count', '=', 0)]}">
+                        <field name="child_mailing_ids" nolabel="1">
+                            <tree>
+                                <field name="subject"/>
+                                <field name="create_date" string="Créé le"/>
+                                <field name="sent_date"/>
+                                <field name="state"/>
+                                <field name="delivered"/>
+                                <field name="opened"/>
+                                <field name="clicked"/>
+                            </tree>
+                        </field>
+                    </group>
+
+                    <!-- Action de création -->
+                    <div class="text-center" attrs="{'invisible': [('opened', '=', 0)]}">
+                        <div class="alert alert-info" role="alert" style="margin: 20px 0;">
+                            <p><strong>Mailing de relance</strong></p>
+                            <p>Créez automatiquement un mailing ciblant uniquement les destinataires qui ont ouvert votre email mais n'ont pas cliqué sur les liens.</p>
+                        </div>
+                        <button name="action_create_followup_mailing"
+                            type="object"
+                            class="btn-primary btn-lg"
+                            string="Créer un Mailing de Relance"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vue tree étendue pour les mailings de suivi -->
+    <record model="ir.ui.view" id="view_mail_mass_mailing_tree_followup_clean">
+        <field name="name">mailing.mailing.tree.followup.clean</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='campaign_id']" position="after">
+                <field name="parent_mailing_id" string="Parent Mailing" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vue search étendue pour filtrer les mailings de suivi -->
+    <record model="ir.ui.view" id="view_mail_mass_mailing_search_followup_clean">
+        <field name="name">mailing.mailing.search.followup.clean</field>
+        <field name="model">mailing.mailing</field>
+        <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Mailings de Suivi" name="filter_followup"
+                    domain="[('parent_mailing_id', '!=', False)]"/>
+                <filter string="Mailings Principaux" name="filter_main"
+                    domain="[('parent_mailing_id', '=', False)]"/>
+                <separator/>
+            </xpath>
+
+            <xpath expr="//group[@expand='0']" position="inside">
+                <filter string="Mailing Parent" name="group_parent_mailing"
+                    context="{'group_by': 'parent_mailing_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</flectra>
